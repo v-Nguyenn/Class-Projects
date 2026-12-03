@@ -11,7 +11,14 @@
 const std = @import("std");
 const builtin = @import("builtin");
 
+const Stats = struct {
+    total: u64 = 0,
+    even: u64 = 0,
+    odd: u64 = 0,
+    max: u64 = 0,
+};
+
 /// Main function to run
 pub fn main() void {
-    std.debug.print("Zig version:{s}\n", .{builtin.zig_version_string});
+    std.debug.print("Zig version: {s}\n", .{builtin.zig_version_string});
 }
