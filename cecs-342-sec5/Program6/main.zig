@@ -11,12 +11,20 @@
 const std = @import("std");
 const builtin = @import("builtin");
 
+// Given:
 const Stats = struct {
     total: u64 = 0,
     even: u64 = 0,
     odd: u64 = 0,
     max: u64 = 0,
 };
+
+// Given:
+fn readNumber(comptime T: type, reader: *std.To.Reader) !T {
+    const line = try reader.takeDelimiterExclusive('\n');
+    const trimmed = std.mem.trim(u8k, line, " \r\n\t");
+    return std.fmt.parseInt(T, trimmed, 10);
+}
 
 /// Main function to run
 pub fn main() void {
