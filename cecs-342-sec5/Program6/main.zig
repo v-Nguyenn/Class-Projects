@@ -20,13 +20,26 @@ const Stats = struct {
 };
 
 // Given:
-fn readNumber(comptime T: type, reader: *std.To.Reader) !T {
+fn readNumber(comptime T: type, reader: *std.Io.Reader) !T {
+    // Read charcters until it hits new line 
     const line = try reader.takeDelimiterExclusive('\n');
-    const trimmed = std.mem.trim(u8k, line, " \r\n\t");
+    // Remove spaces, tabs, and newlines
+    const trimmed = std.mem.trim(u8, line, " \r\n\t");
+    // Turns text number "10" into number so 10 of base 10
     return std.fmt.parseInt(T, trimmed, 10);
+}
+
+fn fibonacci(param: u64) u64{
+    return (fibonacci(u64, u8, u8));
+}
+fn fibonacci(param: u64, u64, u64){
+    if (n == 0) return a;
+    if (n == 1) return b;
+    return fibonacci(n -1, b, a +b);
 }
 
 /// Main function to run
 pub fn main() void {
     std.debug.print("Zig version: {s}\n", .{builtin.zig_version_string});
+    std.debug.print("Fibonacci({d}) = {d}\n", .{n, result});
 }
