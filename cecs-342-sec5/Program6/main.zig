@@ -29,6 +29,7 @@ fn readNumber(comptime T: type, reader: *std.Io.Reader) !T {
     return std.fmt.parseInt(T, trimmed, 10);
 }
 
+// Fibonacci 
 fn fibonacci(param: u64) u64{
     return (fibonacci(u64, u8, u8));
 }
@@ -39,7 +40,13 @@ fn fibonacci(param: u64, u64, u64){
 }
 
 /// Main function to run
-pub fn main() void {
+pub fn main() !void {
+    // Print Zig version 
     std.debug.print("Zig version: {s}\n", .{builtin.zig_version_string});
     std.debug.print("Fibonacci({d}) = {d}\n", .{n, result});
+    // A block of memory which is filled by the reader with input
+    var stdin_buffer: [64]u8 = undefined;                   // memory to hold the input
+    var stdin_reader = std.fs.File.stdin().reader(&buffer); // file reader for stdin, using the buffer
+    const stdin = &stdin_reader.interface;                  // pointer to its reader
+    const n = try readNumber(u64, stdin);    // reader one number  
 }
