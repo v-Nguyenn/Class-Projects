@@ -34,7 +34,7 @@ fn readNumber(comptime T: type, reader: *std.Io.Reader) !T {
 }
 
 // Helper funcition for Fibonacci based on Youtube video of "What are Tail Recursive Methods" at 4:23
-// Modified for zig tail recursion with accumulators method 3 of the doc.
+// Modified for zig tail recursion with accumulators method 3 of the doc provided.
 fn fibCall(n: u64) u64 {
     return (fibonacci(n, 0, 1));
 }
